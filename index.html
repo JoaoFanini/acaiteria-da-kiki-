@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açaíteria da Kiki · Açaí cremoso em Betim-MG</title>
+  <meta name="description" content="Açaí montado, barcas, vitaminas e milk shakes na Colônia Santa Isabel, Betim-MG. Peça online ou pelo WhatsApp com delivery." />
+  <meta name="theme-color" content="#1A0B24" />
+
+  <!-- Fontes: preconnect + display=swap para não bloquear a renderização -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- SVG sprite: copo de açaí (placeholder reutilizável) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-acai" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6A1B9A" />
+        <stop offset="1" stop-color="#2E0A3F" />
+      </linearGradient>
+      <symbol id="icon-cup" viewBox="0 0 120 140">
+        <path d="M22 44h76l-9 84a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z" fill="url(#g-acai)" />
+        <path d="M27 60h66" stroke="#FFD23F" stroke-width="4" stroke-linecap="round" opacity=".9" />
+        <ellipse cx="60" cy="40" rx="42" ry="10" fill="#4A1466" />
+        <circle cx="40" cy="30" r="10" fill="#FFE8A3" />
+        <circle cx="58" cy="24" r="11" fill="#F5F0E6" />
+        <circle cx="78" cy="31" r="9" fill="#E63E6D" />
+        <circle cx="50" cy="36" r="5" fill="#C98B3C" />
+        <circle cx="70" cy="37" r="5" fill="#C98B3C" />
+        <path d="M74 8l-6 34" stroke="#FFD23F" stroke-width="5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-boat" viewBox="0 0 140 80">
+        <path d="M6 30h128l-14 34a12 12 0 0 1-11 8H31a12 12 0 0 1-11-8z" fill="url(#g-acai)" />
+        <circle cx="30" cy="26" r="9" fill="#FFE8A3" /><circle cx="48" cy="24" r="8" fill="#E63E6D" />
+        <circle cx="64" cy="26" r="9" fill="#F5F0E6" /><circle cx="82" cy="24" r="8" fill="#5FB878" />
+        <circle cx="98" cy="26" r="9" fill="#C98B3C" /><circle cx="113" cy="25" r="7" fill="#FFD23F" />
+      </symbol>
+      <symbol id="icon-glass" viewBox="0 0 100 140">
+        <path d="M20 30h60l-8 100a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="url(#g-acai)" />
+        <path d="M62 4l-8 60" stroke="#E63E6D" stroke-width="5" stroke-linecap="round" />
+        <path d="M22 44h56" stroke="#D8C8E8" stroke-width="3" opacity=".5" />
+      </symbol>
+      <symbol id="icon-box" viewBox="0 0 120 120">
+        <path d="M14 36l46-20 46 20v58l-46 20-46-20z" fill="#3B1252" />
+        <path d="M14 36l46 20 46-20M60 56v58" stroke="#FFD23F" stroke-width="3" fill="none" />
+        <text x="34" y="86" font-family="Arial" font-weight="700" font-size="16" fill="#FFD23F">5L</text>
+      </symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 12H6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 10V7a3 3 0 0 1 6 0v3"/>
+      </symbol>
+      <symbol id="icon-wa" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="topo">
+    <div class="container header__inner">
+      <a href="#topo" class="logo" aria-label="Açaíteria da Kiki, voltar ao topo">
+        AÇAÍTERIA <span class="logo__da">da</span> <span class="logo__kiki">KIKI</span>
+      </a>
+
+
+      <nav class="nav" id="menu-principal" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#destaques">Destaques</a></li>
+          <li><a href="#horarios">Horários</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="btn btn--primary btn--sm cart-open js-cart-open" aria-label="Abrir carrinho, 0 itens"><svg aria-hidden="true"><use href="#icon-bag" /></svg><span class="cart-open__label">Carrinho</span><span class="cart-count" data-cart-count>0</span></button>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text reveal">
+          <p class="status" id="status-loja" aria-live="polite">
+            <span class="status__dot"></span><span class="status__text">Consultando horário…</span>
+          </p>
+          <h1>Açaí cremoso <span class="hl">do seu jeito</span> em Betim</h1>
+          <p class="hero__sub">Montado com leite condensado, leite em pó, banana e granola, ou com os acréscimos separados. Do copo de 300 ml à barca G, com delivery na Colônia Santa Isabel e região.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/5531998264479?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido!" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a>
+            <a class="btn btn--ghost btn--lg" href="#cardapio">Montar meu pedido</a>
+          </div>
+          <ul class="hero__facts">
+            <li><strong>A partir de R$ 16</strong> açaí 300 ml</li>
+            <li><strong>Monte o pedido aqui</strong> e envie pelo WhatsApp</li>
+          </ul>
+        </div>
+
+        <!-- TROCAR por foto real do açaí (ex.: hero.webp, 1200×1200, < 150 KB) -->
+        <figure class="hero__visual reveal" role="img" aria-label="Ilustração de um copo de açaí com banana, leite em pó e morango. Substituir por foto real do produto.">
+          <div class="hero__blob"></div>
+          <svg class="hero__cup"><use href="#icon-cup" /></svg>
+          <span class="hero__tag hero__tag--1">Cremoso</span>
+          <span class="hero__tag hero__tag--2">Do seu jeito</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ DESTAQUES ============ -->
+    <section class="section" id="destaques">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Destaques da casa</p>
+          <h2>Os mais pedidos para dividir (ou não)</h2>
+        </header>
+
+        <div class="grid grid--3">
+          <article class="card card--deal reveal">
+            <span class="badge">Promoção</span>
+            <div class="card__media" role="img" aria-label="Ilustração de vitamina de açaí. Substituir por foto real."><svg><use href="#icon-glass" /></svg></div>
+            <h3>Vitamina 400 ml + salgado</h3>
+            <p>Leite em pó e leite condensado batido. Salgado à escolha do cliente.</p>
+            <p class="price"><span class="price__now">R$ 23,00</span></p>
+            <button type="button" class="btn btn--primary btn--block js-add" data-id="promo-vit400" data-name="Vitamina 400 ml + salgado" data-price="23.00" aria-label="Adicionar Vitamina 400 ml + salgado ao carrinho">Adicionar ao carrinho</button>
+          </article>
+
+          <article class="card card--deal card--featured reveal">
+            <span class="badge badge--yellow">Para a galera</span>
+            <div class="card__media" role="img" aria-label="Ilustração de barca de açaí com acréscimos. Substituir por foto real."><svg><use href="#icon-boat" /></svg></div>
+            <h3>Barca de açaí M</h3>
+            <p>8 acréscimos à sua escolha. Nutella somente uma unidade.</p>
+            <p class="price"><span class="price__now">R$ 53,90</span></p>
+            <button type="button" class="btn btn--primary btn--block js-add" data-id="barca-m" data-name="Barca de açaí M" data-price="53.90" aria-label="Adicionar Barca de açaí M ao carrinho">Adicionar ao carrinho</button>
+          </article>
+
+          <article class="card card--deal reveal">
+            <span class="badge">Combo</span>
+            <div class="card__media" role="img" aria-label="Ilustração de caixa de açaí de 5 litros. Substituir por foto real."><svg><use href="#icon-box" /></svg></div>
+            <h3>Combo caixa 5 litros</h3>
+            <p>Caixa de 5 L de açaí + 400 g de leite em pó + 395 g de leite condensado.</p>
+            <p class="price"><span class="price__now">R$ 94,90</span></p>
+            <button type="button" class="btn btn--primary btn--block js-add" data-id="combo-5l" data-name="Combo caixa 5 litros" data-price="94.90" aria-label="Adicionar Combo caixa 5 litros ao carrinho">Adicionar ao carrinho</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <section class="section section--alt" id="cardapio">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Cardápio</p>
+          <h2>Monte seu pedido e envie pelo WhatsApp</h2>
+          <p class="section__lead">Adicione os itens ao carrinho, escolha a forma de pagamento e a gente calcula o total. Sorvetes, picolés, salgados, self-service e bebidas: peça o cardápio completo pelo WhatsApp.</p>
+        </header>
+
+        <div class="grid grid--menu">
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de copo de açaí 300 ml. Substituir por foto real."><svg><use href="#icon-cup" /></svg></div>
+            <div class="card__body">
+              <h3>Açaí 300 ml</h3>
+              <p>Leite condensado, leite em pó, banana e granola.</p>
+              <div class="card__foot"><span class="price__now">R$ 16,00</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-300" data-name="Açaí 300 ml" data-price="16.00" aria-label="Adicionar Açaí 300 ml ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de copo de açaí 500 ml. Substituir por foto real."><svg><use href="#icon-cup" /></svg></div>
+            <div class="card__body">
+              <h3>Açaí 500 ml</h3>
+              <p>Leite condensado, leite em pó, banana e granola.</p>
+              <div class="card__foot"><span class="price__now">R$ 19,00</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-500" data-name="Açaí 500 ml" data-price="19.00" aria-label="Adicionar Açaí 500 ml ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de copo de açaí 750 ml. Substituir por foto real."><svg><use href="#icon-cup" /></svg></div>
+            <div class="card__body">
+              <h3>Açaí 750 ml</h3>
+              <p>Leite condensado, leite em pó, banana e granola.</p>
+              <div class="card__foot"><span class="price__now">R$ 23,00</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-750" data-name="Açaí 750 ml" data-price="23.00" aria-label="Adicionar Açaí 750 ml ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de barca de açaí pequena. Substituir por foto real."><svg><use href="#icon-boat" /></svg></div>
+            <div class="card__body">
+              <h3>Barca P</h3>
+              <p>5 acréscimos à sua escolha. Nutella somente uma unidade.</p>
+              <div class="card__foot"><span class="price__now">R$ 33,90</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="barca-p" data-name="Barca P" data-price="33.90" aria-label="Adicionar Barca P ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de barca de açaí grande. Substituir por foto real."><svg><use href="#icon-boat" /></svg></div>
+            <div class="card__body">
+              <h3>Barca G</h3>
+              <p>10 acréscimos à sua escolha. Nutella somente uma unidade.</p>
+              <div class="card__foot"><span class="price__now">R$ 83,90</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="barca-g" data-name="Barca G" data-price="83.90" aria-label="Adicionar Barca G ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de vitamina de açaí. Substituir por foto real."><svg><use href="#icon-glass" /></svg></div>
+            <div class="card__body">
+              <h3>Vitamina de açaí 500 ml</h3>
+              <p>Açaí, leite em pó e leite condensado batido.</p>
+              <div class="card__foot"><span class="price__now">R$ 16,00</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="vit-500" data-name="Vitamina de açaí 500 ml" data-price="16.00" aria-label="Adicionar Vitamina de açaí 500 ml ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de milk shake. Substituir por foto real."><svg><use href="#icon-glass" /></svg></div>
+            <div class="card__body">
+              <h3>Milk shake 500 ml</h3>
+              <p>Escolha até 2 sabores de sorvete e uma cobertura.</p>
+              <div class="card__foot"><span class="price__now">R$ 18,00</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="shake-500" data-name="Milk shake 500 ml" data-price="18.00" aria-label="Adicionar Milk shake 500 ml ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <article class="card card--menu reveal">
+            <div class="card__media" role="img" aria-label="Ilustração de caixa de açaí de 5 litros. Substituir por foto real."><svg><use href="#icon-box" /></svg></div>
+            <div class="card__body">
+              <h3>Açaí caixa 5 litros</h3>
+              <p>Açaí puro, para a família ou para revender.</p>
+              <div class="card__foot"><span class="price__now">R$ 74,90</span>
+                <button type="button" class="btn btn--primary btn--sm js-add" data-id="caixa-5l" data-name="Açaí caixa 5 litros" data-price="74.90" aria-label="Adicionar Açaí caixa 5 litros ao carrinho">+ Adicionar</button></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="center reveal">
+          <a class="btn btn--ghost btn--lg" href="https://wa.me/5531998264479?text=Ol%C3%A1!%20Pode%20me%20mandar%20o%20card%C3%A1pio%20completo%20(sorvetes%2C%20picol%C3%A9s%2C%20salgados%20e%20bebidas)%3F" target="_blank" rel="noopener noreferrer">Pedir cardápio completo no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAMANHOS ============ -->
+    <section class="section" id="tamanhos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Tamanhos</p>
+          <h2>Qual é o tamanho da sua fome?</h2>
+          <p class="section__lead">Montado no copo ou com os acréscimos em potes separados (leite condensado, leite em pó, banana e granola), para não amolecer no caminho.</p>
+        </header>
+
+        <div class="sizes">
+          <article class="size reveal">
+            <svg class="size__icon size__icon--s" aria-hidden="true"><use href="#icon-cup" /></svg>
+            <h3>300 ml</h3>
+            <dl><div><dt>Montado</dt><dd>R$ 16,00</dd></div><div><dt>Separado</dt><dd>R$ 18,00</dd></div></dl>
+            <div class="size__btns"><button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-300" data-name="Açaí 300 ml" data-price="16.00" aria-label="Adicionar Açaí 300 ml montado ao carrinho">+ Montado</button><button type="button" class="btn btn--ghost btn--sm js-add" data-id="acai-300-sep" data-name="Açaí 300 ml (acréscimos separados)" data-price="18.00" aria-label="Adicionar Açaí 300 ml com acréscimos separados ao carrinho">+ Separado</button></div>
+          </article>
+          <article class="size size--pop reveal">
+            <span class="badge badge--yellow">Mais pedido</span>
+            <svg class="size__icon size__icon--m" aria-hidden="true"><use href="#icon-cup" /></svg>
+            <h3>500 ml</h3>
+            <dl><div><dt>Montado</dt><dd>R$ 19,00</dd></div><div><dt>Separado</dt><dd>R$ 21,00</dd></div></dl>
+            <div class="size__btns"><button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-500" data-name="Açaí 500 ml" data-price="19.00" aria-label="Adicionar Açaí 500 ml montado ao carrinho">+ Montado</button><button type="button" class="btn btn--ghost btn--sm js-add" data-id="acai-500-sep" data-name="Açaí 500 ml (acréscimos separados)" data-price="21.00" aria-label="Adicionar Açaí 500 ml com acréscimos separados ao carrinho">+ Separado</button></div>
+          </article>
+          <article class="size reveal">
+            <svg class="size__icon size__icon--l" aria-hidden="true"><use href="#icon-cup" /></svg>
+            <h3>750 ml</h3>
+            <dl><div><dt>Montado</dt><dd>R$ 23,00</dd></div><div><dt>Separado</dt><dd>R$ 25,00</dd></div></dl>
+            <div class="size__btns"><button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-750" data-name="Açaí 750 ml" data-price="23.00" aria-label="Adicionar Açaí 750 ml montado ao carrinho">+ Montado</button><button type="button" class="btn btn--ghost btn--sm js-add" data-id="acai-750-sep" data-name="Açaí 750 ml (acréscimos separados)" data-price="25.00" aria-label="Adicionar Açaí 750 ml com acréscimos separados ao carrinho">+ Separado</button></div>
+          </article>
+          <article class="size reveal">
+            <svg class="size__icon size__icon--xl" aria-hidden="true"><use href="#icon-cup" /></svg>
+            <h3>1 litro</h3>
+            <dl><div><dt>Montado</dt><dd>R$ 28,00</dd></div><div><dt>Separado</dt><dd>R$ 30,00</dd></div></dl>
+            <div class="size__btns"><button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-1l" data-name="Açaí 1 litro" data-price="28.00" aria-label="Adicionar Açaí 1 litro montado ao carrinho">+ Montado</button><button type="button" class="btn btn--ghost btn--sm js-add" data-id="acai-1l-sep" data-name="Açaí 1 litro (acréscimos separados)" data-price="30.00" aria-label="Adicionar Açaí 1 litro com acréscimos separados ao carrinho">+ Separado</button></div>
+          </article>
+          <article class="size reveal">
+            <svg class="size__icon size__icon--xxl" aria-hidden="true"><use href="#icon-cup" /></svg>
+            <h3>1,5 litro</h3>
+            <dl><div><dt>Montado</dt><dd>R$ 40,00</dd></div><div><dt>Separado</dt><dd>R$ 42,00</dd></div></dl>
+            <div class="size__btns"><button type="button" class="btn btn--primary btn--sm js-add" data-id="acai-1-5l" data-name="Açaí 1,5 litro" data-price="40.00" aria-label="Adicionar Açaí 1,5 litro montado ao carrinho">+ Montado</button><button type="button" class="btn btn--ghost btn--sm js-add" data-id="acai-1-5l-sep" data-name="Açaí 1,5 litro (acréscimos separados)" data-price="42.00" aria-label="Adicionar Açaí 1,5 litro com acréscimos separados ao carrinho">+ Separado</button></div>
+          </article>
+        </div>
+        <!-- NOTA: o "Mais pedido" no 500 ml é sugestão de layout. Confirmar com a loja antes de publicar. -->
+      </div>
+    </section>
+
+    <!-- ============ HORÁRIOS ============ -->
+    <section class="section section--alt" id="horarios">
+      <div class="container hours">
+        <header class="section__head section__head--left reveal">
+          <p class="eyebrow">Horários e entrega</p>
+          <h2>Quando a gente está aberto</h2>
+          <p class="section__lead">Delivery pelo WhatsApp: monte seu pedido aqui no site e envie com um toque. Em feriados, vale o horário de fim de semana.</p>
+        </header>
+
+        <!-- Fonte: mensagem automática do WhatsApp da loja (26/11/2026). O cabeçalho do BigD mostra um horário diferente; confirmar qual vale. -->
+        <div class="hours__grid">
+          <div class="hours__card reveal" data-days="1-5">
+            <h3>Segunda a sexta</h3>
+            <p><span>Loja</span><strong>10:00 às 21:00</strong></p>
+            <p><span>Delivery</span><strong>13:00 às 20:30</strong></p>
+          </div>
+          <div class="hours__card reveal" data-days="0,6">
+            <h3>Sábado, domingo e feriados</h3>
+            <p><span>Loja</span><strong>10:00 às 22:00</strong></p>
+            <p><span>Delivery</span><strong>13:00 às 21:30</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section class="section" id="localizacao">
+      <div class="container">
+        <div class="location reveal">
+          <div class="location__pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          </div>
+          <div class="location__text">
+            <p class="eyebrow">Onde estamos</p>
+            <h2>Passa aqui pra buscar</h2>
+            <address>R. dos Bandeirantes, 291 · Comércio<br />Colônia Santa Isabel · Betim-MG · 32641-322</address>
+          </div>
+          <a class="btn btn--primary btn--lg" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20dos%20Bandeirantes%2C%20291%2C%20Col%C3%B4nia%20Santa%20Isabel%2C%20Betim%20-%20MG%2C%2032641-322" target="_blank" rel="noopener noreferrer">Como chegar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section section--cta" id="contato">
+      <div class="container contact reveal">
+        <h2>Bateu a vontade? <span class="hl">Chama a Kiki.</span></h2>
+        <p class="section__lead">Tire dúvidas, confira os sabores do dia ou faça seu pedido direto pelo WhatsApp.</p>
+        <!-- ATENÇÃO: confirmar o número de WhatsApp (5531998264479) antes do deploy final.
+             No app ele aparece como +55 31 9826-4479; o wa.me com o 9 extra costuma funcionar, mas teste no celular. -->
+        <a class="btn btn--wa btn--xl" href="https://wa.me/5531998264479?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido!" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#icon-wa" /></svg> Pedir pelo WhatsApp
+        </a>
+        <p class="contact__alt">ou <a href="#cardapio">monte seu pedido no cardápio</a> e envie tudo de uma vez</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="logo logo--small">AÇAÍTERIA <span class="logo__da">da</span> <span class="logo__kiki">KIKI</span></p>
+      <p>R. dos Bandeirantes, 291 · Colônia Santa Isabel · Betim-MG</p>
+      <p class="footer__legal">© <span id="ano">2026</span> Açaíteria da Kiki. Preços e horários podem mudar sem aviso; o valor final é confirmado pela loja no WhatsApp. Imagens ilustrativas.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============ CARRINHO ============ -->
+  <button type="button" class="cart-fab js-cart-open" aria-label="Abrir carrinho, 0 itens" hidden>
+    <svg aria-hidden="true"><use href="#icon-bag" /></svg>
+    <span class="cart-fab__info"><span data-cart-count>0</span> itens · <strong data-cart-total>R$ 0,00</strong></span>
+    <span class="cart-fab__cta">Ver carrinho</span>
+  </button>
+
+  <dialog class="cart" id="carrinho" aria-labelledby="cart-title">
+    <form class="cart__inner" id="cart-form" novalidate>
+      <header class="cart__head">
+        <h2 id="cart-title">Seu pedido</h2>
+        <button type="button" class="cart__close js-cart-close" aria-label="Fechar carrinho">&times;</button>
+      </header>
+
+      <div class="cart__body">
+        <p class="cart__empty" data-cart-empty>Seu carrinho está vazio. Adicione um açaí do cardápio para começar.</p>
+        <ul class="cart__list" data-cart-list aria-live="polite"></ul>
+
+        <div class="cart__fields" data-cart-fields>
+          <fieldset class="field">
+            <legend>Como você quer receber?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="entrega" value="delivery" checked /> <span>Delivery</span></label>
+              <label class="chip"><input type="radio" name="entrega" value="retirada" /> <span>Retirar na loja</span></label>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>Seu nome</span>
+            <input type="text" name="nome" id="f-nome" autocomplete="name" required />
+            <small class="field__err" data-err="nome">Informe seu nome.</small>
+          </label>
+
+          <label class="field" data-only="delivery">
+            <span>Endereço de entrega</span>
+            <input type="text" name="endereco" id="f-endereco" autocomplete="street-address" placeholder="Rua, número, bairro e referência" />
+            <small class="field__err" data-err="endereco">Informe o endereço para o delivery.</small>
+          </label>
+
+          <fieldset class="field">
+            <legend>Forma de pagamento</legend>
+            <!-- Confirmar com a loja quais formas aceita (o WhatsApp só menciona Pix). -->
+            <div class="chips">
+              <label class="chip"><input type="radio" name="pagamento" value="Pix" checked /> <span>Pix</span></label>
+              <label class="chip"><input type="radio" name="pagamento" value="Cartão" /> <span>Cartão</span></label>
+              <label class="chip"><input type="radio" name="pagamento" value="Dinheiro" /> <span>Dinheiro</span></label>
+            </div>
+          </fieldset>
+
+          <label class="field" data-only="dinheiro" hidden>
+            <span>Troco para quanto? <em>(opcional)</em></span>
+            <input type="text" name="troco" id="f-troco" inputmode="decimal" placeholder="Ex.: 50,00" />
+            <small class="field__err" data-err="troco">O valor do troco precisa ser maior que o total.</small>
+          </label>
+
+          <label class="field">
+            <span>Observações <em>(opcional)</em></span>
+            <textarea name="obs" id="f-obs" rows="3" placeholder="Acréscimos da barca, sem banana, ponto de referência…"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <footer class="cart__foot" data-cart-foot>
+        <div class="cart__sum">
+          <p><span>Subtotal</span><strong data-cart-total>R$ 0,00</strong></p>
+          <p class="cart__fee" data-only="delivery"><span>Taxa de entrega</span><span>a confirmar no WhatsApp</span></p>
+          <p class="cart__total"><span>Total <small data-only="delivery">+ entrega</small></span><strong data-cart-grand>R$ 0,00</strong></p>
+        </div>
+        <button type="submit" class="btn btn--wa btn--lg btn--block"><svg aria-hidden="true"><use href="#icon-wa" /></svg> Enviar pedido pelo WhatsApp</button>
+        <a class="cart__fallback" data-cart-fallback href="#" target="_blank" rel="noopener noreferrer" hidden>Não abriu? Toque aqui para abrir o WhatsApp</a>
+        <button type="button" class="cart__clear js-cart-clear">Esvaziar carrinho</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- ============ FLUTUANTES ============ -->
+  <a class="wa-float" href="https://wa.me/5531998264479?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido!" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Açaíteria da Kiki pelo WhatsApp">
+    <svg aria-hidden="true"><use href="#icon-wa" /></svg>
+  </a>
+
+  <!-- Selo de autoria F9 Coding (obrigatório em prévias) -->
+  <div class="f9-seal" role="note" aria-label="Prévia criada por F9 Coding, uso não autorizado">
+    <svg class="f9-seal__logo" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M9 5h16l-3 5H14v4h8l-3 5h-5v8H9z" fill="#e2fff3" fill-opacity=".85" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M10.5 6.5h12" stroke="#ffffff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <span>Prévia criada por F9 Coding · uso não autorizado</span>
+  </div>
+</body>
+</html>
